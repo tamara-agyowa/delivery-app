@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
-  <title>BokaGo · Aruba delivery demo</title>
+  <title>BokaGo · Aruba delivery | Account access</title>
 </head>
 <body>
   <div class="app-frame">
@@ -24,13 +24,11 @@
       <div class="topbar-middle"><span class="dot-live"></span> Island delivery, reimagined <span class="muted-split">/</span> Aruba</div>
       <div class="topbar-actions">
         <span class="demo-chip"><span class="dot-small"></span> INTERACTIVE DEMO</span>
-        <label class="switcher-label" for="role-switch">View as</label>
-        <select id="role-switch" aria-label="Switch demo role">
-          <option value="customer">Customer</option>
-          <option value="merchant">Restaurant</option>
-          <option value="driver">Driver</option>
-          <option value="admin">Admin</option>
-        </select>
+        <div id="workspace-picker" hidden>
+          <label class="switcher-label" for="role-switch">Workspace</label>
+          <select id="role-switch" aria-label="Choose an authorized workspace"><option value="customer">Customer</option></select>
+        </div>
+        <button id="auth-account-button" class="auth-header-btn" data-auth-action="open" type="button">Sign in</button>
         <button id="header-cart" class="icon-button" data-action="cart" aria-label="View your cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4 2 2 2 11h12l2-9H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span id="cart-counter" class="count-bubble" hidden>0</span></button>
       </div>
     </header>
@@ -45,8 +43,11 @@
   </div>
   <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
   <div id="modal-root"></div>
+  <div id="auth-root"></div>
   <script src="supabase-config.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
   <script src="app.js" defer></script>
   <script src="supabase-catalog.js" defer></script>
+  <script src="bokago-auth.js" defer></script>
 </body>
 </html>
