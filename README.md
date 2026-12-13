@@ -1,4 +1,4 @@
-# BokaGo — Aruba delivery marketplace prototype
+# Aruba delivery marketplace prototype
 
 **Original mobile-first demo inspired by the general features of food-delivery marketplaces (including VapVap Eats Aruba).** Not affiliated with VapVap Eats, its operator, restaurants or couriers. All sample merchants, menus, prices, photos, order details and ETAs are illustrative.
 
@@ -38,7 +38,7 @@ Upload **all** files and the `assets` folder to one GitHub repository (no build 
 
 ## Demo settings
 
-- Brand: provisional **BokaGo**. Change identity, logo and palette before launch if preferred.
+- Brand: provisional ****. Change identity, logo and palette before launch if preferred.
 - Currency: Aruban florin (`ƒ`, AWG), demo pricing assumed tax inclusive.
 - Demo promo: `BONBINI` removes the delivery fee.
 - To reset: Customer → My details → Reset entire demo.
