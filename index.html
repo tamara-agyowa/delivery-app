@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#19372f">
+  <meta name="description" content="BokaGo — an original Aruba food and grocery delivery app prototype with customer, merchant, driver and admin flows.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BokaGo">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>BokaGo · Aruba delivery demo</title>
+</head>
+<body>
+  <div class="app-frame">
+    <header class="topbar">
+      <button class="brand-button" data-action="go-home" aria-label="Go to BokaGo home">
+        <span class="brand-mark"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 14.5h22l-1.5 11H6.5L5 14.5Z" fill="currentColor"/><path d="M11 15V11a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><path d="M11 20h10" stroke="#19372f" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="brand-word">boka<span>go</span><b>.</b></span>
+      </button>
+      <div class="topbar-middle"><span class="dot-live"></span> Island delivery, reimagined <span class="muted-split">/</span> Aruba</div>
+      <div class="topbar-actions">
+        <span class="demo-chip"><span class="dot-small"></span> INTERACTIVE DEMO</span>
+        <label class="switcher-label" for="role-switch">View as</label>
+        <select id="role-switch" aria-label="Switch demo role">
+          <option value="customer">Customer</option>
+          <option value="merchant">Restaurant</option>
+          <option value="driver">Driver</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button id="header-cart" class="icon-button" data-action="cart" aria-label="View your cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4 2 2 2 11h12l2-9H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span id="cart-counter" class="count-bubble" hidden>0</span></button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-inner" id="side-content"></div>
+      </aside>
+      <main class="content" id="app" tabindex="-1"></main>
+    </div>
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation"></nav>
+  </div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
