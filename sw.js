@@ -1,6 +1,6 @@
-/* Network-first app shell: GitHub Pages updates appear on reload; offline copies remain available. */
-const CACHE='bokago-demo-v2';
-const CORE=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png'];
+/* Network-first app shell. Supabase requests use cross-origin network fetch and are NOT cached here. */
+const CACHE='bokago-supabase-catalog-v1';
+const CORE=['./','./index.html','./styles.css','./app.js','./supabase-config.js','./supabase-catalog.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

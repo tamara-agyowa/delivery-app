@@ -53,7 +53,8 @@ const ICONS={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1
 const icon=(name,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||ICONS.home}</svg>`;
 const esc=(s)=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const money=(n)=>'ƒ'+Number(n||0).toFixed(2);
-const findStore=id=>STORES.find(x=>x.id===id);
+const DEMO_STORES=STORES.slice(); // Preserves existing browser-only sample orders after the live catalog loads.
+const findStore=id=>STORES.find(x=>x.id===id)||DEMO_STORES.find(x=>x.id===id);
 const findItem=(sid,id)=>findStore(sid)?.menu.find(x=>x.id===id);
 const timeText=ts=>new Date(ts).toLocaleString('en-AW',{hour:'numeric',minute:'2-digit',month:'short',day:'numeric'});
 const initial=()=>({cart:{storeId:null,items:[]},favorites:[],orders:[{id:'BG-2401',storeId:'island-flame',items:[{key:'if1||',id:'if1',name:'Island BBQ Chicken',emoji:'🍗',price:24.5,qty:1,extras:[],note:''},{key:'if3||',id:'if3',name:'Pastechi Duo',emoji:'🥟',price:10.5,qty:1,extras:[],note:''}],subtotal:35,delivery:4.5,service:1.5,total:41,fulfillment:'delivery',area:'Noord',address:'Palm Avenue',number:'12',instructions:'By the blue gate',customer:'Demo customer',phone:'+297 000 0000',payment:'Demo checkout',schedule:'ASAP',status:'placed',driver:null,created:Date.now()-6*60*1000,events:[{status:'placed',time:Date.now()-6*60*1000}],isSeed:true}],address:{area:'Noord',street:'',number:'',instructions:''},user:{name:'',phone:''},storeOverrides:{},itemAvailability:{},driverOnline:true,merchantStore:'island-flame',promo:'',checkoutPrefs:{fulfillment:'delivery',schedule:'ASAP',payment:'demo'}});
@@ -62,8 +63,8 @@ let db;try{db={...initial(),...JSON.parse(localStorage.getItem(KEY)||'null')}}ca
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){console.warn('Cannot save demo',e)}};
 const ui={role:'customer',page:'home',storeId:null,search:'',category:'All',segment:'all',onlyOpen:false,freeDelivery:false,favoritesOnly:false,merchantTab:'orders',adminTab:'orders',modalItem:null,modalQty:1,modalExtras:[],modalNote:'',orderId:null};
 const app=()=>document.getElementById('app');
-function isOpen(s){return db.storeOverrides[s.id]!==false}
-function isAvailable(s,item){return db.itemAvailability[s.id+'|'+item.id]!==false}
+function isOpen(s){return !!s && s.is_open!==false && db.storeOverrides[s.id]!==false}
+function isAvailable(s,item){return !!s && !!item && item.available!==false && db.itemAvailability[s.id+'|'+item.id]!==false}
 const subtotal=()=>db.cart.items.reduce((n,i)=>n+i.price*i.qty,0);
 const deliveryFee=()=>{if(ui.page==='checkout'&&db.checkoutPrefs.fulfillment==='pickup')return 0;const s=findStore(db.cart.storeId);return !s||s.free||db.promo==='BONBINI'||subtotal()>=65?0:s.fee};
 const serviceFee=()=>db.cart.items.length?1.5:0;

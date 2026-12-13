@@ -27,3 +27,10 @@
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.content{width:100%;max-width:100%;min-width:0}.chips{max-width:calc(100vw - 30px)}}
 
 .promo-strip:after{opacity:.35;right:7%}
+
+/* Milestone B0: publicly readable Supabase catalog status. Visible on mobile too. */
+.backend-status { background: #e7f0e4; color: #274c3d; padding: 10px max(16px, calc((100vw - 1560px)/2 + 36px)); line-height: 1.5; font-size: 12px; font-weight: 650; border-bottom: 1px solid #d5e0d3; }
+.backend-status[data-mode="error"] { background: #fff0dc; color: #6f4017; border-color: #f0d7b8; }
+.backend-status[data-mode="demo"] { background: #f4f0e4; color: #5b5841; }
+.backend-status[data-mode="connecting"] { background: #eef4ed; }
+@media (max-width: 630px) { .backend-status { padding: 9px 15px; font-size: 11px; } }

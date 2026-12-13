@@ -34,6 +34,7 @@
         <button id="header-cart" class="icon-button" data-action="cart" aria-label="View your cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4 2 2 2 11h12l2-9H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span id="cart-counter" class="count-bubble" hidden>0</span></button>
       </div>
     </header>
+    <div id="backend-status" class="backend-status" role="status" aria-live="polite">DEMO MODE · Add your Supabase Project URL and Publishable key in <strong>supabase-config.js</strong> to display your database catalog.</div>
     <div class="layout">
       <aside class="sidebar">
         <div class="sidebar-inner" id="side-content"></div>
@@ -44,6 +45,8 @@
   </div>
   <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
   <div id="modal-root"></div>
+  <script src="supabase-config.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="supabase-catalog.js" defer></script>
 </body>
 </html>
